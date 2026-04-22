@@ -1,6 +1,8 @@
 from langchain.tools import tool
 import yfinance as yf
 
+from app.config import STOCK_HISTORY_PERIOD
+
 @tool
 def get_stock_price(symbol: str) -> str:
     """
@@ -9,5 +11,5 @@ def get_stock_price(symbol: str) -> str:
     Returns recent stock price history.
     """
     stock = yf.Ticker(symbol)
-    data = stock.history(period="6mo")
+    data = stock.history(period=STOCK_HISTORY_PERIOD)
     return data.tail().to_string()
